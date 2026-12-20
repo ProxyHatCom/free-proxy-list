@@ -159,14 +159,28 @@ def last_listed(path: Path) -> int | None:
         return None
 
 
+def left_out_note(stats: dict) -> str:
+    """Say why alive proxies are missing from the .txt lists, so the gap does not look like a loss."""
+    left = stats["alive"] - stats["listed"]
+    if left <= 0:
+        return ""
+    return (
+        f"\n{stats['alive']} proxies answered every check; the {left} not in the `.txt` lists are left out "
+        f"on purpose: {stats['transparent']} transparent (they pass your IP on) and {stats['unknown']} whose "
+        f"anonymity the check could not confirm. They stay in `proxies.json` and `proxies.csv` "
+        f"with that label.\n"
+    )
+
+
 def stats_block(stats: dict) -> str:
     when = stats["time"].replace("T", " ").removesuffix("Z")
     return (
         f"{STATS_START}\n"
-        f"**{stats['listed']}** working proxies out of {stats['candidates']} published ones, "
+        f"**{stats['listed']}** working anonymous proxies out of {stats['candidates']} published ones, "
         f"checked {when} UTC · "
         f"HTTP {stats['http']} (HTTPS-capable {stats['https']}) · SOCKS4 {stats['socks4']} · "
         f"SOCKS5 {stats['socks5']} · {stats['countries']} countries\n"
+        f"{left_out_note(stats)}"
         f"{STATS_END}"
     )
 

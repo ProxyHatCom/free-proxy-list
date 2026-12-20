@@ -225,7 +225,9 @@ def test_stats_runs_and_readme(tmp_path):
     publish.update_readme(readme, stats)
     text = readme.read_text()
     assert "old" not in text and text.startswith("top\n") and text.endswith("bottom\n")
-    assert re.search(r"\*\*2\*\* working proxies out of 10", text)
+    assert re.search(r"\*\*2\*\* working anonymous proxies out of 10", text)
+    assert "4 proxies answered every check; the 2 not in the `.txt` lists" in text
+    assert "left out" not in publish.stats_block({**stats, "alive": 2})
     publish.update_readme(readme, stats)  # idempotent
     assert text == readme.read_text()
 
