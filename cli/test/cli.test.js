@@ -48,6 +48,8 @@ test('filters combine', () => {
   assert.deepEqual(ips({ minUptime: 60, anonymity: ANY() }), ['1.1.1.1', '3.3.3.3', '4.4.4.4']);
   assert.deepEqual(ips({ limit: 1 }), ['1.1.1.1']);
   assert.deepEqual(ips({ anonymity: ['unknown'] }), ['4.4.4.4']);
+  assert.deepEqual(ips({ anonymity: [] }), ['1.1.1.1', '2.2.2.2'], 'empty anonymity keeps the safe default');
+  assert.deepEqual(ips({ limit: 0 }), []);
 });
 
 function ANY() {

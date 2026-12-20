@@ -50,7 +50,7 @@ export function filterProxies(proxies, f = {}) {
   const set = (xs, norm) => (xs && xs.length ? new Set(xs.map(norm)) : null);
   const protocol = set(f.protocol, (x) => x.toLowerCase());
   const country = set(f.country, (x) => x.toUpperCase());
-  const anonymity = set(f.anonymity ?? DEFAULT_ANONYMITY, (x) => x.toLowerCase());
+  const anonymity = set(f.anonymity?.length ? f.anonymity : DEFAULT_ANONYMITY, (x) => x.toLowerCase());
   const out = proxies.filter(
     (p) =>
       (!protocol || protocol.has(p.protocol)) &&
@@ -60,7 +60,7 @@ export function filterProxies(proxies, f = {}) {
       (f.maxLatency == null || (p.latency_ms != null && p.latency_ms <= f.maxLatency)) &&
       (f.minUptime == null || (p.uptime != null && p.uptime >= f.minUptime)),
   );
-  return f.limit ? out.slice(0, f.limit) : out;
+  return f.limit == null ? out : out.slice(0, f.limit);
 }
 
 function csvCell(v) {

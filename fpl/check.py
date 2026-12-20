@@ -211,6 +211,8 @@ async def run_checks(
     judge_url: str | None = JUDGE_URL,
     progress: Callable[[str], None] | None = None,
 ) -> list[Result]:
+    if min(concurrency, pass2_concurrency, judge_concurrency) < 1:
+        raise ValueError("concurrency must be 1 or more")  # a zero-permit semaphore never finishes
     cands = list(candidates)
     say = progress or (lambda _m: None)
 

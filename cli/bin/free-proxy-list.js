@@ -39,6 +39,7 @@ function fail(msg) {
 function list(value, allowed, name) {
   if (value == null) return undefined;
   const xs = value.split(',').map((x) => x.trim()).filter(Boolean);
+  if (!xs.length) fail(`--${name} needs at least one value`);
   for (const x of xs) {
     if (allowed && !allowed.includes(x.toLowerCase())) fail(`unknown ${name} "${x}" (use ${allowed.join(', ')})`);
     if (!allowed && !/^[A-Za-z]{2}$/.test(x)) fail(`country must be a two-letter code, got "${x}"`);

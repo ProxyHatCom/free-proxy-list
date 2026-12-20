@@ -7,9 +7,12 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from fpl import history as hist
 from fpl import publish
-from fpl.check import TRACE_HOST, Result, parse_trace
+from fpl.__main__ import main
+from fpl.check import TRACE_HOST, Result, parse_trace, run_checks
 from fpl.collect import Candidate, parse_key, parse_list
 from fpl.sources import PROTOCOLS, SOURCES
 
@@ -248,3 +251,13 @@ def test_history_keeps_unchecked_entries():
     entry = {"first_seen": "T0", "checks": "1", "last_alive": "T0"}
     h = hist.update({"a": entry}, {"b": True}, "T1")
     assert h["a"] == entry and h["b"]["checks"] == "1"
+
+
+def test_concurrency_must_be_positive():
+    with pytest.raises(SystemExit) as e:
+        main(["run", "--concurrency", "0"])
+    assert e.value.code == 2
+    with pytest.raises(ValueError):
+        import asyncio
+
+        asyncio.run(run_checks([], set(), judge_concurrency=0))

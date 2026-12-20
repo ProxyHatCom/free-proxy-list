@@ -107,13 +107,20 @@ async def run(args: argparse.Namespace) -> int:
     return 0
 
 
+def positive(value: str) -> int:
+    n = int(value)
+    if n < 1:
+        raise argparse.ArgumentTypeError("must be 1 or more")
+    return n
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="fpl")
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="collect, check and publish")
     r.add_argument("--root", default=".", help="repository root to write into")
     r.add_argument("--geo-dir", default=".geo")
-    r.add_argument("--concurrency", type=int, default=800)
+    r.add_argument("--concurrency", type=positive, default=800)
     r.add_argument("--limit", type=int, default=0, help="check only the first N candidates (testing)")
     g = sub.add_parser("geo", help="download the DB-IP Lite databases")
     g.add_argument("--dir", default=".geo")

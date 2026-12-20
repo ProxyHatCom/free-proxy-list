@@ -52,8 +52,11 @@ import requests
 
 url = "https://raw.githubusercontent.com/ProxyHatCom/free-proxy-list/main/proxies/proxies.json"
 proxies = requests.get(url, timeout=30).json()["proxies"]
-fast_de = [p["proxy"] for p in proxies
-           if p["country"] == "DE" and p["anonymity"] == "elite" and p["latency_ms"] < 1000]
+fast_de = [
+    p["proxy"]
+    for p in proxies
+    if p["country"] == "DE" and p["anonymity"] == "elite" and p["latency_ms"] < 1000
+]
 ```
 
 ### Command line
@@ -149,8 +152,8 @@ python -m fpl run --limit 300             # check the first 300 candidates and w
 ```
 
 The scheduled job is [`.github/workflows/check.yml`](.github/workflows/check.yml). A run refuses to
-publish if nothing passed or if the list shrank by more than 80% since the last run: that is more
-likely our problem than the proxies'.
+publish if nothing passed, or if a list of 50 or more shrank by more than 80% since the last run:
+that is more likely our problem than the proxies'.
 
 ## License
 
