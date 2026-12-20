@@ -1,0 +1,45 @@
+{
+  "name": "free-proxy-list",
+  "version": "1.0.0",
+  "description": "Free HTTP, HTTPS, SOCKS4 and SOCKS5 proxies, re-checked every 2 hours: download and filter by country, anonymity, latency and uptime",
+  "type": "module",
+  "main": "./lib.js",
+  "exports": {
+    ".": "./lib.js"
+  },
+  "bin": {
+    "free-proxy-list": "./bin/free-proxy-list.js"
+  },
+  "files": [
+    "lib.js",
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.3"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "proxy",
+    "proxy-list",
+    "free-proxy",
+    "socks5",
+    "socks4",
+    "http-proxy",
+    "https-proxy",
+    "proxy-checker",
+    "scraping"
+  ],
+  "homepage": "https://github.com/ProxyHatCom/free-proxy-list#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ProxyHatCom/free-proxy-list.git",
+    "directory": "cli"
+  },
+  "bugs": "https://github.com/ProxyHatCom/free-proxy-list/issues",
+  "author": "ProxyHat (https://proxyhat.com)",
+  "license": "MIT"
+}

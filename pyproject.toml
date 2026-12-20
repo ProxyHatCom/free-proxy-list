@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fpl"
+version = "1.0.0"
+description = "The checker behind ProxyHatCom/free-proxy-list (not published to PyPI)"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "proxyvet>=0.1,<0.2",
+    "curl_cffi>=0.17,<0.18",
+    "maxminddb>=2.6,<4",
+]
+
+[tool.setuptools]
+packages = ["fpl"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

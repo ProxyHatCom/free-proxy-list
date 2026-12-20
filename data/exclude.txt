@@ -1,0 +1,2 @@
+# Addresses left out of the lists at their owner's request: "ip" or "ip:port", one per line.
+# To be left out, open an issue (or a private report under Security, if you prefer) — see README.
