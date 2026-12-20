@@ -88,9 +88,14 @@ async def run(args: argparse.Namespace) -> int:
     stats = publish.run_stats(recs, len(cands), answered, now, int(time.monotonic() - started))
     log(json.dumps(stats))
 
+    if stats["listed"] == 0:
+        log("refusing to publish: nothing passed")
+        return 4
     prev = publish.last_listed(data / "runs.csv")
-    if stats["listed"] == 0 or (prev and prev >= 50 and stats["listed"] < prev * MIN_SHARE_OF_PREVIOUS):
-        log(f"refusing to publish: {stats['listed']} listed now, {prev} last run")
+    if shrank_too_much(stats["listed"], prev) and not (args.limit or args.force):
+        # A limited run is a sample and cannot be compared with a full one. A refused run is not
+        # recorded, so a real lasting drop keeps failing until someone checks it and runs with --force.
+        log(f"refusing to publish: {stats['listed']} listed now, {prev} last run (--force to accept)")
         return 4
 
     publish.write_lists(out, recs, now)
@@ -105,6 +110,10 @@ async def run(args: argparse.Namespace) -> int:
     hist.save(data / "history.json", history)
     publish.update_readme(root / "README.md", stats)
     return 0
+
+
+def shrank_too_much(listed: int, prev: int | None) -> bool:
+    return bool(prev and prev >= 50 and listed < prev * MIN_SHARE_OF_PREVIOUS)
 
 
 def positive(value: str) -> int:
@@ -122,6 +131,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--geo-dir", default=".geo")
     r.add_argument("--concurrency", type=positive, default=800)
     r.add_argument("--limit", type=int, default=0, help="check only the first N candidates (testing)")
+    r.add_argument("--force", action="store_true", help="publish even if the list shrank more than 80%%")
     g = sub.add_parser("geo", help="download the DB-IP Lite databases")
     g.add_argument("--dir", default=".geo")
     args = p.parse_args(argv)

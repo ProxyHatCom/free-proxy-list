@@ -11,7 +11,7 @@ import pytest
 
 from fpl import history as hist
 from fpl import publish
-from fpl.__main__ import main
+from fpl.__main__ import main, shrank_too_much
 from fpl.check import TRACE_HOST, Result, parse_trace, run_checks
 from fpl.collect import Candidate, parse_key, parse_list
 from fpl.sources import PROTOCOLS, SOURCES
@@ -263,3 +263,9 @@ def test_concurrency_must_be_positive():
         import asyncio
 
         asyncio.run(run_checks([], set(), judge_concurrency=0))
+
+
+def test_shrink_guard():
+    assert not shrank_too_much(5, None)
+    assert not shrank_too_much(1, 49)  # small lists swing a lot
+    assert shrank_too_much(39, 200) and not shrank_too_much(40, 200)

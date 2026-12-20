@@ -9,6 +9,10 @@ on:
       limit:
         description: "Check only the first N candidates (0 = all)"
         default: "0"
+      force:
+        description: "Publish even if the list shrank more than 80% (check why first)"
+        type: boolean
+        default: false
 
 concurrency:
   group: check-proxies
@@ -46,9 +50,10 @@ jobs:
         run: python -m fpl geo
 
       - name: Check and publish
-        run: python -m fpl run --limit "${LIMIT:-0}"
+        run: python -m fpl run --limit "${LIMIT:-0}" ${FORCE:+--force}
         env:
           LIMIT: ${{ inputs.limit }}
+          FORCE: ${{ inputs.force && 'yes' || '' }}
 
       - name: Commit
         # A limited run is a test: it must never replace the published lists.
