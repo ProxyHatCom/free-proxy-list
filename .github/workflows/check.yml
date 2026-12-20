@@ -1,6 +1,7 @@
 name: Check proxies
 
 # Every 2 hours: collect the public lists, check every proxy, commit the files that passed.
+# GitHub may start scheduled runs late or skip one under load; data/runs.csv has the real times.
 on:
   schedule:
     - cron: "17 */2 * * *"
