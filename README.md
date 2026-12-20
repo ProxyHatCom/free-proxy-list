@@ -63,15 +63,10 @@ fast_de = [
 
 ### Command line
 
-A small CLI downloads the current list and filters it. The npm package (`npx free-proxy-list`) is
-coming soon; until then run it from a clone, it has no dependencies:
-
 ```bash
-git clone --depth 1 https://github.com/ProxyHatCom/free-proxy-list
-cd free-proxy-list
-node cli/bin/free-proxy-list.js --protocol socks5 --country US,DE --anonymity elite --limit 20
-node cli/bin/free-proxy-list.js --https --max-latency 800 --format url
-node cli/bin/free-proxy-list.js --min-uptime 80 --format json > proxies.json
+npx free-proxy-list --protocol socks5 --country US,DE --anonymity elite --limit 20
+npx free-proxy-list --https --max-latency 800 --format url
+npx free-proxy-list --min-uptime 80 --format json > proxies.json
 ```
 
 Options: `--protocol http|socks4|socks5`, `--country` (ISO codes, comma-separated), `--anonymity
