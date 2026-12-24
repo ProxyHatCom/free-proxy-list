@@ -142,7 +142,7 @@ report under the repository's Security tab if you prefer not to post it publicly
 ## Need proxies you can rely on?
 
 Free proxies are shared, short-lived and run by people you do not know. When a project needs
-reliability and security, [ProxyHat](https://proxyhat.com?utm_source=github&utm_medium=readme&utm_campaign=free-proxy-list)
+reliability and security, [ProxyHat](https://proxyhat.com/?utm_source=github&utm_medium=referral&utm_campaign=free-proxy-list)
 has clean residential IPs in 150+ countries.
 
 ## Run it yourself
