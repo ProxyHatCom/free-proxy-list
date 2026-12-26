@@ -11,9 +11,9 @@ HTTP, HTTPS, SOCKS4 and SOCKS5 proxies collected from other public lists and **c
 Only proxies that passed every check this run are in the files below, fastest first.
 
 <!-- stats:start -->
-**488** working anonymous proxies out of 12478 published ones, checked 2026-12-25 23:59:25 UTC · HTTP 80 (HTTPS-capable 35) · SOCKS4 394 · SOCKS5 14 · 81 countries
+**473** working anonymous proxies out of 12951 published ones, checked 2026-12-26 05:53:07 UTC · HTTP 96 (HTTPS-capable 43) · SOCKS4 356 · SOCKS5 21 · 73 countries
 
-1093 proxies answered every check; the 605 not in the `.txt` lists are left out on purpose: 294 transparent (they pass your IP on) and 311 whose anonymity the check could not confirm. They stay in `proxies.json` and `proxies.csv` with that label.
+1147 proxies answered every check; the 674 not in the `.txt` lists are left out on purpose: 409 transparent (they pass your IP on) and 265 whose anonymity the check could not confirm. They stay in `proxies.json` and `proxies.csv` with that label.
 <!-- stats:end -->
 
 ## Download
