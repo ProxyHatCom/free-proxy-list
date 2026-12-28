@@ -1,65 +1,51 @@
 {
  "stats": {
-  "time": "2026-12-27T18:52:56Z",
-  "candidates": 7027,
-  "answered": 1578,
-  "alive": 861,
-  "listed": 370,
-  "http": 90,
-  "https": 40,
-  "socks4": 264,
-  "socks5": 16,
-  "elite": 358,
+  "time": "2026-12-27T23:54:24Z",
+  "candidates": 12759,
+  "answered": 1919,
+  "alive": 965,
+  "listed": 437,
+  "http": 91,
+  "https": 38,
+  "socks4": 331,
+  "socks5": 15,
+  "elite": 425,
   "anonymous": 12,
-  "transparent": 288,
-  "unknown": 203,
-  "countries": 66,
-  "duration_s": 305
+  "transparent": 278,
+  "unknown": 250,
+  "countries": 75,
+  "duration_s": 370
  },
  "sources": {
   "monosans/proxy-list": {
    "license": "MIT",
-   "candidates": 1424,
-   "errors": [
-    "main/proxies/socks4.txt: HTTP 503"
-   ],
-   "alive": 166
+   "candidates": 2277,
+   "errors": [],
+   "alive": 331
   },
   "vakhov/fresh-proxy-list": {
    "license": "MIT",
-   "candidates": 717,
-   "errors": [
-    "master/https.txt: HTTP 503"
-   ],
-   "alive": 103
+   "candidates": 723,
+   "errors": [],
+   "alive": 108
   },
   "iplocate/free-proxy-list": {
    "license": "MIT",
-   "candidates": 0,
-   "errors": [
-    "main/protocols/http.txt: HTTP 503",
-    "main/protocols/https.txt: HTTP 503",
-    "main/protocols/socks4.txt: HTTP 503",
-    "main/protocols/socks5.txt: HTTP 503"
-   ],
-   "alive": 0
+   "candidates": 4839,
+   "errors": [],
+   "alive": 134
   },
   "ALIILAPRO/Proxy": {
    "license": "MIT",
-   "candidates": 975,
-   "errors": [
-    "main/socks5.txt: HTTP 503"
-   ],
-   "alive": 131
+   "candidates": 1408,
+   "errors": [],
+   "alive": 145
   },
   "elliottophellia/proxylist": {
    "license": "WTFPL",
-   "candidates": 421,
-   "errors": [
-    "master/results/http/global/http_checked.txt: HTTP 503",
-    "master/results/socks5/global/socks5_checked.txt: HTTP 503"
-   ],
-   "alive": 128
+   "candidates": 1969,
+   "errors": [],
+   "alive": 254
   }
  }
 }
