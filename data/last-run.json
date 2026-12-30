@@ -1,51 +1,51 @@
 {
  "stats": {
-  "time": "2026-12-30T02:42:09Z",
-  "candidates": 14393,
-  "answered": 1531,
-  "alive": 697,
-  "listed": 374,
-  "http": 71,
-  "https": 26,
-  "socks4": 282,
-  "socks5": 21,
-  "elite": 369,
+  "time": "2026-12-30T11:53:03Z",
+  "candidates": 13260,
+  "answered": 1345,
+  "alive": 590,
+  "listed": 313,
+  "http": 54,
+  "https": 12,
+  "socks4": 244,
+  "socks5": 15,
+  "elite": 308,
   "anonymous": 5,
-  "transparent": 130,
-  "unknown": 193,
-  "countries": 73,
-  "duration_s": 292
+  "transparent": 103,
+  "unknown": 174,
+  "countries": 67,
+  "duration_s": 255
  },
  "sources": {
   "monosans/proxy-list": {
    "license": "MIT",
-   "candidates": 2175,
+   "candidates": 2193,
    "errors": [],
-   "alive": 245
+   "alive": 189
   },
   "vakhov/fresh-proxy-list": {
    "license": "MIT",
    "candidates": 723,
    "errors": [],
-   "alive": 103
+   "alive": 99
   },
   "iplocate/free-proxy-list": {
    "license": "MIT",
-   "candidates": 6061,
+   "candidates": 5032,
    "errors": [],
-   "alive": 121
+   "alive": 105
   },
   "ALIILAPRO/Proxy": {
    "license": "MIT",
-   "candidates": 1156,
+   "candidates": 1347,
    "errors": [],
-   "alive": 94
+   "alive": 92
   },
   "elliottophellia/proxylist": {
    "license": "WTFPL",
-   "candidates": 2545,
+   "candidates": 1772,
    "errors": [],
-   "alive": 232
+   "alive": 161
   }
  }
 }
